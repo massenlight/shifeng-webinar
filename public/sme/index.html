@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://massenlighten-platform.massenlighten-company.workers.dev/tracking/shifeng-pixel.js?v=20261001-1" data-pageview="true"></script>
+<script>
+(function(){
+  var API = 'https://massenlighten-platform.massenlighten-company.workers.dev/api/public/landing-events';
+  var ENTRY = 'https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line';
+  var SOURCE = 'github-light-line';
+  var query = new URLSearchParams(window.location.search);
+  if (!query.get('utm_campaign')) query.set('utm_campaign', 'sme-zero-cost');
+  var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var signature = keys.map(function(key){ return key + '=' + (query.get(key) || ''); }).join('&');
+  var storageKey = 'shifeng_sme_entry_visit:' + signature;
+  var visitId = query.get('entry_visit') || '';
+  try { visitId = visitId || sessionStorage.getItem(storageKey) || ''; } catch (_) {}
+  function entryUrl(){
+    var target = new URL(ENTRY);
+    keys.forEach(function(key){ var value = query.get(key); if (value) target.searchParams.set(key, value); });
+    if (visitId) target.searchParams.set('entry_visit', visitId);
+    return target.toString();
+  }
+  function applyEntryLinks(){
+    document.querySelectorAll('a[data-register]').forEach(function(link){ link.href = entryUrl(); });
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'shifeng_sme_page_view', entry_source: SOURCE });
+  window.__shifengLightEntry = { apply: applyEntryLinks, url: entryUrl, visit: function(){ return visitId; }, query: query, keys: keys };
+  var payload = {
+    event: 'page_view', sourceSlug: SOURCE, entryVisit: visitId,
+    utmSource: query.get('utm_source') || '', utmMedium: query.get('utm_medium') || '',
+    utmCampaign: query.get('utm_campaign') || '', utmContent: query.get('utm_content') || '',
+    utmTerm: query.get('utm_term') || '', fbclid: query.get('fbclid') || '', sourcePage: window.location.pathname,
+    referrer: document.referrer || ''
+  };
+  fetch(API, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(payload), keepalive:true })
+    .then(function(response){ return response.ok ? response.json() : null; })
+    .then(function(result){
+      if (!result || !result.entryVisit) return;
+      visitId = result.entryVisit;
+      try { sessionStorage.setItem(storageKey, visitId); } catch (_) {}
+      applyEntryLinks();
+    }).catch(function(){});
+  document.addEventListener('DOMContentLoaded', applyEntryLinks, { once:true });
+})();
+</script>
+<title>中小微企業零成本倍增計畫｜廣告一停，客人就不見了？</title><meta name="description" content="不付廣告費，用 Threads 讓新客人找到你。看小店、診所、品牌怎麼做到，免費報名 60 分鐘線上說明會。"><meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:title" content="中小微企業零成本倍增計畫｜廣告一停，客人就不見了？"><meta property="og:description" content="不付廣告費，用 Threads 讓新客人找到你。看小店、診所、品牌怎麼做到，免費報名 60 分鐘線上說明會。"><meta property="og:url" content="https://massenlight.github.io/shifeng-webinar/sme/"><meta property="og:image" content="https://massenlight.github.io/shifeng-webinar/sme/images/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="sme.css"></head><body>
+<header class="top"><div class="top__in"><a class="brand" data-in href="./">中小微企業<em>零成本倍增計畫</em></a><nav class="nav" aria-label="主選單"><a data-in href="./" aria-current=page>計畫首頁</a><a data-in href="cases/">客戶案例</a><a data-in href="huye/">虎爺筆的故事</a></nav><a class="btn btn--primary btn--sm" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">免費報名</a></div><nav class="tabnav" aria-label="分頁"><a data-in href="./" aria-current=page>計畫首頁</a><a data-in href="cases/">客戶案例</a><a data-in href="huye/">虎爺筆的故事</a></nav></header><div class="awn" aria-hidden="true"></div>
+<main>
+<section class="hero" id="hero"><div class="hero__in"><div class="hero__t"><p class="sign">中小微企業零成本倍增計畫</p><h1><span>廣告一停，</span><span>客人就不見了？</span></h1>
+<p class="hero__lead">有位整復師傅年過六十，打字很慢，店裡常常一整天沒客人。學會寫脆文之後，他每天約滿。<br>你每天在店裡講的話，就能讓新客人找上門。</p>
+<div class="row"><a class="btn btn--ink" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">免費報名線上說明會<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><a data-in href="cases/" class="btn btn--line">看他們怎麼做到</a></div><p class="next" data-next="下一場直播：" data-after="，免費">線上直播約 60 分鐘，免費參加</p></div>
+<figure class="hero__f"><img src="images/hero.webp" width="991" height="1130" alt="世豐老師拿著筆電，笑著推眼鏡" fetchpriority="high"><div class="post"><span class="post__a"><i></i>虎爺筆團隊</span>山邊媽祖給我的功課……<b class="n">33 萬次瀏覽</b>「那個訂單真的有一直來。」</div></figure></div></section>
+<section class="sec"><div class="w calc"><div><h2>你一年花多少錢，<br>買客人來看你？</h2><p class="lead">廣告費停在哪一天，詢問就停在哪一天。拉一下，看看自己的數字。</p></div>
+<div class="calc__b"><label for="ad">每個月廣告費</label><output class="calc__m" id="ad-m" for="ad" style="display:block">3 萬 元</output><input type="range" id="ad" min="5000" max="300000" step="5000" value="30000"><div class="calc__r"><div>一年付出去<output id="ad-y" for="ad">36 萬 元</output></div><div>三年付出去<output id="ad-3" for="ad">108 萬 元</output></div></div>
+<p class="calc__n">一家本土遊戲公司改寫脆文之後，每個月至少省下 15 萬元廣告費，單月營收還多了 200 萬元。</p></div></div></section>
+<section class="sec quiz"><div class="w"><h2><span class="ib">考考你：</span><span class="ib">哪一篇衝到 </span><span class="ib">100 萬次瀏覽？</span></h2><p class="lead">三篇都是學員真的發過的貼文。只看第一句，猜一篇。</p><div class="q" id="q"><button type="button" class=""><span class="q__k">真實貼文的第一句</span><span class="q__t">山邊媽祖給我的功課……</span><span class="q__go">我猜這篇</span><span class="q__r"><b>33 萬次瀏覽</b><span>寫的是在廟裡看到阿姨擲筊的現場，照片裡剛好拿著自家的筆。訂單跟著進來。</span></span></button><button type="button" class="win"><span class="q__k">真實貼文的第一句</span><span class="q__t">買過房的人，請給還沒買的人一句最真實的建議</span><span class="q__go">我猜這篇</span><span class="q__r"><b>100 萬次瀏覽</b><span>沒有賣任何東西，只問了一個大家都有話想說的問題。2,153 則留言把它推到更多人面前。</span></span></button><button type="button" class=""><span class="q__k">真實貼文的第一句</span><span class="q__t">我請 3 個助理，每月薪資只要 2,030 元！</span><span class="q__go">我猜這篇</span><span class="q__r"><b>15.2 萬次瀏覽</b><span>先丟出一個不合理的數字，讓人想知道怎麼可能。653 個人把它分享出去。</span></span></button></div><p class="q__say" id="q-say" role="status"></p></div></section>
+<section class="sec"><div class="w"><h2><span class="ib">一篇脆文，</span><span class="ib">怎麼變成一張訂單</span></h2><p class="lead">台灣人貢獻了全球 19.35% 的 Threads 流量，排名世界第一，你的客人每天都在滑。三種貼文輪著發，帶他們從路過走到下單。</p>
+<ol class="lane"><li><h3>有趣，他停下來</h3><p>問問題、聊話題，讓不認識你的人也想回一句。</p></li><li><h3>有用，他追蹤你</h3><p>把你這行的眉角講成大家聽得懂的話。</p></li><li><h3>有感，他跟你買</h3><p>說你和客人的故事，讓人記得你、相信你。</p></li></ol>
+<div class="try"><h3>換成你的店，第一句可以這樣開</h3><div class="tabs" role="group" aria-label="選擇行業"><button type="button" class="tab" data-trade="0" aria-pressed="true">小吃與餐飲</button><button type="button" class="tab" data-trade="1" aria-pressed="false">美業與整復</button><button type="button" class="tab" data-trade="2" aria-pressed="false">診所與事務所</button><button type="button" class="tab" data-trade="3" aria-pressed="false">工廠與產品</button></div><div class="try__p" data-set="0"><div class="post"><small>讓陌生人停下來</small>下午三點店裡最空，你們那邊的店也這樣嗎？</div><div class="post"><small>讓他想追蹤你</small>一碗賣 45 元，老闆真正賺多少？我把成本攤開給你看</div><div class="post"><small>讓他想跟你買</small>開店第一天只賣出六碗，那個客人現在每週都來</div></div><div class="try__p" data-set="1" hidden><div class="post"><small>讓陌生人停下來</small>做指甲的時候，你最怕設計師問你哪一句？</div><div class="post"><small>讓他想追蹤你</small>接完睫毛的第一個晚上，這三件事先不要做</div><div class="post"><small>讓他想跟你買</small>第一個客人嫌我手抖，她現在是我最久的客人</div></div><div class="try__p" data-set="2" hidden><div class="post"><small>讓陌生人停下來</small>看牙最怕的是聲音，還是味道？</div><div class="post"><small>讓他想追蹤你</small>租約上少寫這一行，押金可能很難拿回來</div><div class="post"><small>讓他想跟你買</small>他第三次走進診所，才跟我說他其實很怕痛</div></div><div class="try__p" data-set="3" hidden><div class="post"><small>讓陌生人停下來</small>客戶送的禮品，你收過最想丟掉的是什麼？</div><div class="post"><small>讓他想追蹤你</small>一支筆從車床到裝進盒子，要經過幾個人的手？</div><div class="post"><small>讓他想跟你買</small>接班第一年，老師傅只跟我說過一句話</div></div><p class="note">以上是示範寫法，不是真實貼文。怎麼接下去、怎麼帶到 LINE 和訂單，說明會會講。</p></div></div></section>
+<section class="sec hy"><div class="w"><img src="images/huye-box.webp" width="1200" height="692" alt="兩支虎爺筆放在橘色禮盒旁" loading="lazy"><div><h2>差點收掉的品牌，<br>現在訂單要等好幾個月</h2><p>虎爺筆團隊把在廟裡遇到的一件小事寫下來，33 萬次瀏覽，訂單一直進來。那篇貼文寫了什麼，我們拆給你看。</p><a data-in href="huye/" class="btn btn--ink">看虎爺筆的故事<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></section>
+<section class="sec"><div class="w"><h2><span class="ib">跟你一樣的老闆，</span><span class="ib">已經做到了</span></h2><p class="lead">挑一個跟你最像的，看他原本卡在哪、後來怎麼了。</p><ul class="cases" id="cases"><li data-cat="0"><button type="button" class="c" data-case="zhengfu"><span class="c__f"><img src="images/k-zhengfu.webp" width="900" height="675" alt="傳統整復推拿：預約從零零星星到每天約滿" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>老師傅年過六十，打字很慢，常常一整天沒有客人。</span><span><strong>後來</strong><br>上完課隔週就有人找上門，後來天天客滿。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">傳統整復推拿<small class=tag>示意圖</small></span><span class="c__n">月營收破 30 萬</span><span class="c__m">看細節</span></span></button></li><li data-cat="0"><button type="button" class="c" data-case="tofu"><span class="c__f"><img src="images/k-tofu.webp" width="900" height="675" alt="在地豆花店：貼文裡附的店面和餐車照片，店名已遮蔽" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>加盟失敗後，推著餐車重新開始。</span><span><strong>後來</strong><br>把這段經歷寫成一篇貼文，兩天內來店的人明顯增加。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">在地豆花店</span><span class="c__n">兩天內來客變多</span><span class="c__m">看細節</span></span></button></li><li data-cat="1"><button type="button" class="c" data-case="law"><span class="c__f"><img src="images/k-law.webp" width="900" height="675" alt="律師事務所：帳號後台：收到 496 則訊息" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>粉絲只有幾百人，專業再好也沒人知道。</span><span><strong>後來</strong><br>三個月粉絲破萬，累積超過百件諮詢。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">律師事務所</span><span class="c__n">超過百件諮詢</span><span class="c__m">看細節</span></span></button></li><li data-cat="2"><button type="button" class="c" data-case="game"><span class="c__f"><img src="images/k-game.webp" width="900" height="675" alt="本土遊戲公司：遊戲每日下載量，紅色是貼文帶起來的高峰" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>每年投入數百萬元買廣告。</span><span><strong>後來</strong><br>單月營收多 200 萬，每月至少省下 15 萬廣告費。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">本土遊戲公司</span><span class="c__n">每月省 15 萬廣告費</span><span class="c__m">看細節</span></span></button></li><li data-cat="3"><button type="button" class="c" data-case="fashion"><span class="c__f"><img src="images/k-fashion.webp" width="900" height="675" alt="服飾業加盟：貼文發出後，訊息匣裡都是想開店的人" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>想找願意一起開店的加盟主。</span><span><strong>後來</strong><br>單篇 54 萬次瀏覽，訊息匣湧進想開店的人。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">服飾業加盟</span><span class="c__n">成交超過 40%</span><span class="c__m">看細節</span></span></button></li><li data-cat="0"><button type="button" class="c" data-case="beauty"><span class="c__f"><img src="images/k-beauty.webp" width="900" height="675" alt="美業工作室：把看貼文的人帶進官方 LINE" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>想讓更多人來問，又不想一直付廣告費。</span><span><strong>後來</strong><br>兩個月，官方 LINE 諮詢人數突破 2,000 人。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">美業工作室<small class=tag>示意圖</small></span><span class="c__n">LINE 諮詢破 2,000 人</span><span class="c__m">看細節</span></span></button></li></ul><template id="t-zhengfu"><div class="dlg__g"><figure class="dlg__f" style="background:#ffe48a"><img src="images/k-zhengfu.webp" width="900" height="675" alt=""><figcaption>示意圖：預約從零零星星到每天約滿</figcaption></figure><div class="dlg__t"><p class="c__w">傳統整復推拿</p><h3>月營收破 30 萬</h3><dl><dt>原本</dt><dd>師傅年過六十，手機不太會用、打字也慢，店裡常常一整天沒有客人。</dd><dt>開始寫脆文之後</dt><dd>上完課隔週，客人就開始找上門。</dd><dt>現在</dt><dd>每天約滿，月營收突破 30 萬元。他擔心的事，變成自己會不會太累。</dd></dl><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-tofu"><div class="dlg__g"><figure class="dlg__f" style="background:#ffe48a"><img src="images/k-tofu.webp" width="900" height="675" alt=""><figcaption>貼文裡附的店面和餐車照片，店名已遮蔽</figcaption></figure><div class="dlg__t"><p class="c__w">在地豆花店</p><h3>兩天內來客變多</h3><dl><dt>原本</dt><dd>老闆加盟豆花品牌失敗，自己拜師、試配方，2025 年推著一台餐車重新開始，後來才有自己的店面。</dd><dt>做法</dt><dd>把這段跌倒再站起來的經過，寫成一篇貼文。</dd><dt>結果</dt><dd>瀏覽 7,730 次，不算爆紅，來的卻都是附近會上門的人。</dd></dl><blockquote>「昨天寫的，好像反響滿不錯的，這兩天來店人數有明顯增加。」<cite>老闆在學員群組的分享</cite></blockquote><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-law"><div class="dlg__g"><figure class="dlg__f" style="background:#d5eee0"><img src="images/k-law.webp" width="900" height="675" alt=""><figcaption>帳號後台：收到 496 則訊息</figcaption></figure><div class="dlg__t"><p class="c__w">律師事務所</p><h3>超過百件諮詢</h3><dl><dt>原本</dt><dd>帳號只有數百名粉絲，幾乎沒有知名度。</dd><dt>結果</dt><dd>三個月成長到破萬名粉絲，累積超過百件諮詢。</dd><dt>後台看得到的變化</dt><dd>90 天瀏覽 703.9 萬次，收到 496 則訊息。</dd></dl><figure class="dlg__e"><img src="images/e-law.webp" alt="帳號後台截圖：90 天瀏覽 703.9 萬次、收到 496 則訊息"><figcaption>帳號後台截圖：90 天瀏覽 703.9 萬次、收到 496 則訊息</figcaption></figure><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-game"><div class="dlg__g"><figure class="dlg__f" style="background:#d5eee0"><img src="images/k-game.webp" width="900" height="675" alt=""><figcaption>遊戲每日下載量，紅色是貼文帶起來的高峰</figcaption></figure><div class="dlg__t"><p class="c__w">本土遊戲公司</p><h3>每月省 15 萬廣告費</h3><dl><dt>原本</dt><dd>過去每年投入數百萬元買廣告，抱著試試看的心情開始經營 Threads。</dd><dt>結果</dt><dd>單月營收增加 200 萬元，半年累計增加千萬元，每個月至少省下 15 萬元廣告費，遊戲也登上台灣排行榜前十名。</dd></dl><blockquote>「粉絲都比平常買來的更死忠，留存率也特別高。」<cite>遊戲開發者傳來的訊息</cite></blockquote><figure class="dlg__e"><img src="images/e-game.webp" alt="遊戲每日下載量，紅色是貼文帶起來的高峰"><figcaption>遊戲每日下載量，紅色是貼文帶起來的高峰</figcaption></figure><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-fashion"><div class="dlg__g"><figure class="dlg__f" style="background:#ffe48a"><img src="images/k-fashion.webp" width="900" height="675" alt=""><figcaption>貼文發出後，訊息匣裡都是想開店的人</figcaption></figure><div class="dlg__t"><p class="c__w">服飾業加盟</p><h3>成交超過 40%</h3><dl><dt>做法</dt><dd>在 Threads 寫爸爸開服飾店的故事，再邀請有興趣的人來聽加盟說明會。</dd><dt>結果</dt><dd>單篇貼文 54 萬次瀏覽，後台湧進想了解開店的訊息，說明會成交率超過 40%。</dd></dl><figure class="dlg__e"><img src="images/e-fashion.webp" alt="貼文發出後，陌生訊息匣裡都是想開店的人"><figcaption>貼文發出後，陌生訊息匣裡都是想開店的人</figcaption></figure><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-beauty"><div class="dlg__g"><figure class="dlg__f" style="background:#ffd6a0"><img src="images/k-beauty.webp" width="900" height="675" alt=""><figcaption>示意圖：把看貼文的人帶進官方 LINE</figcaption></figure><div class="dlg__t"><p class="c__w">美業工作室</p><h3>LINE 諮詢破 2,000 人</h3><dl><dt>做法</dt><dd>在 Threads 經營內容，把有興趣的人帶進官方 LINE 慢慢聊。</dd><dt>結果</dt><dd>短短兩個月，官方 LINE 的諮詢人數突破 2,000 人。</dd></dl><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><dialog class="dlg" id="dlg"><button type="button" class="x" aria-label="關閉">×</button><div class="dlg__b"></div></dialog><div class="mid"><a data-in href="cases/" class="btn btn--line">看全部 15 個客戶案例<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div><p class="disc">案例為學員與客戶分享的個別經驗，每家店條件不同，成果因人而異，不代表參加後會有相同結果。案例圖為實際照片與截圖，名稱與頭像已遮蔽；標示「示意圖」的除外。</p></div></section>
+<section class="sec web" id="webinar"><div class="w"><div><h2>免費說明會，60 分鐘講這些</h2><ol class="learn"><li>為什麼有人破千萬瀏覽，卻一個客人都沒來問<span>流量和生意之間，少了哪一段</span></li><li>有趣、有用、有感，三種貼文怎麼搭<span>看真實貼文，一篇一篇拆</span></li><li>第一句怎麼寫，陌生人才會停下來<span>不用拍片、不用露臉，一支手機就能開始</span></li><li>你的生意該從哪裡開始<span>小店、專業人士和已經有粉絲的人，走的路不一樣</span></li></ol></div>
+<div class="tick"><h3>選一場，坐在家裡聽</h3><p>聽完再決定要不要往下走。</p><div class="ses" id="ses"></div><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><p class="fine">報名後會開啟世豐老師的官方 LINE，直播連結和提醒都在 LINE 收。</p></div></div></section>
+<section class="sec"><div class="w"><div class="tch"><img src="images/teacher-desk.webp" width="1300" height="866" alt="世豐老師在桌前使用筆電" loading="lazy"><div><h2>教你的人，自己每天在做</h2><p class="lead">世豐老師，Threads 操盤手。曾經是工程師，領過一年失業補助，靠寫文字重新站起來。</p><ul><li>寫過 6,000 多篇 Threads 貼文，累積瀏覽破億次</li><li>累計超過一萬人聽過他的分享與課程</li><li>帶團隊替遊戲、餐飲、醫療、法律、不動產等產業實際操盤</li><li>2027 年的目標：一年協助 3,000 家中小微企業</li></ul></div></div>
+<div class="ev"><figure><img src="images/ev-711.webp" alt="7-ELEVEN 賣貨便講座現場坐滿聽眾" loading="lazy"><figcaption>7-ELEVEN 賣貨便講座</figcaption></figure><figure><img src="images/ev-kuai.webp" alt="快電商團隊結訓大合照" loading="lazy"><figcaption>快電商團隊結訓</figcaption></figure><figure><img src="images/ev-alibaba.webp" alt="阿里巴巴企業內訓" loading="lazy"><figcaption>阿里巴巴內訓</figcaption></figure><figure><img src="images/ev-ngo.webp" alt="感恩基金會公益組織內訓合照" loading="lazy"><figcaption>感恩基金會公益內訓</figcaption></figure></div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><h2>報名前，老闆最常問的</h2><div class="faq"><details open><summary>「零成本」是完全不用花錢嗎？</summary><p>指的是不用付廣告費。貼文靠 Threads 的自然流量被看見，你要投入的是學習和發文的時間。說明會免費；聽完想跟著老師實作，課程需要另外付費。</p></details><details><summary>我不會寫文章，也不想露臉，做得來嗎？</summary><p>可以。Threads 以文字為主，不用拍片、不用露臉，一支手機就能發。案例裡的整復師傅年過六十、打字很慢，也做起來了。</p></details><details><summary>我已經在下廣告了，還需要這個嗎？</summary><p>可以一起做。包租代管的案例就是廣告和 Threads 同時經營，後來 Threads 帶來的客源超越了付費廣告。</p></details><details><summary>我這行適合嗎？</summary><p>目前有成果分享的行業包括整復推拿、美業、餐飲小店、診所、律師事務所、文創、遊戲、服飾加盟和包租代管。說明會會講不同類型的生意各自怎麼開始。</p></details><details><summary>多久會看到效果？</summary><p>每家店條件不同，沒有固定時間，也不保證結果。這一頁的案例，短的兩天，長的三個月以上。</p></details><details><summary>報名之後會怎樣？</summary><p>選好場次會開啟世豐老師的官方 LINE，直播連結和開播提醒都在 LINE 收。手機或電腦都能看。</p></details></div></div></section>
+<section class="sec end"><div class="w"><h2><span class="ib">下個月的廣告費，</span><span class="ib">先等一下再付</span></h2><p>花 60 分鐘聽完，再決定那筆錢要不要繼續花。</p><a class="btn btn--sun" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">選一場免費說明會<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><p class="next" data-next="下一場直播：" data-after="，免費">線上直播約 60 分鐘，免費參加</p></div></section>
+<section class="course"><div class="w"><h3>聽完想跟著老師實作，可以報名<br>《千萬流量脆煉計畫》，早鳥 8.1 折</h3><ul><li>1 天手把手實戰培訓</li><li>線上 1 對 1 教練顧問</li><li>VIP 資源共享社群</li><li>早鳥贈 100+ 個脆爆文模板</li></ul></div></section></main>
+<footer class="foot"><div class="w"><b>中小微企業零成本倍增計畫</b><br><span>眾曜智庫股份有限公司</span><span>新北市板橋區雙十路二段79號10樓之2</span><span>統一編號 90699029</span><br><span>客服信箱 <a href="mailto:service@massenlighten.com">service@massenlighten.com</a></span><span>客服電話 <a href="tel:02-8275-2299">02-8275-2299</a></span><a href="https://www.massenlighten.com/privacy" target="_blank" rel="noopener">隱私權政策</a><br>© 2026 眾曜智庫 Mass Enlighten All Rights Reserved.</div></footer>
+<div class="mbar" id="mbar"><div><b data-next="" data-after="">免費線上說明會</b>免費直播，約 60 分鐘</div><a class="btn btn--primary btn--sm" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">選場次報名</a></div>
+<dialog class="reg" id="reg-dialog" aria-labelledby="reg-title">
+  <div class="reg__head">
+    <div>
+      <h2 class="reg__title" id="reg-title">預約免費線上說明會</h2>
+      <p class="reg__sub">直播約 60 分鐘・使用手機或電腦皆可參加</p>
+    </div>
+    <button type="button" class="reg__close" id="reg-close" aria-label="關閉報名視窗">×</button>
+  </div>
+  <form class="reg__body" id="reg-form" novalidate>
+    <p class="reg__legend">選擇直播場次</p>
+    <div id="reg-sessions"><div class="reg__state" role="status">正在讀取可報名場次…</div></div>
+    <label class="reg__hp" aria-hidden="true">網站<input type="text" id="reg-website" tabindex="-1" autocomplete="off"></label>
+    <input type="checkbox" id="reg-consent" checked hidden>
+    <p class="reg__error" id="reg-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn--primary reg__submit" id="reg-submit" disabled>免費報名並且加入官方LINE</button>
+    <p class="reg__fine">按下按鈕即表示同意以 LINE 帳號報名本次說明會，並接收聯繫與 LINE 通知。</p>
+  </form>
+</dialog>
+<script>
+/* 說明會報名視窗：選場次 → 背景預留 → 立刻開世豐官方 LINE 的報名頁（與主頁報名視窗同一套流程）。 */
+(function(){
+  var API = 'https://massenlighten-platform.massenlighten-company.workers.dev';
+  var LIFF_ID = '2011298970-dNpJY7A2';
+  var LINE_URL = 'https://line.me/R/ti/p/@531cnikn';
+  var SOURCE = 'github-light-line';
+  var IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Threads|Barcelona/;
+  var dialog = document.getElementById('reg-dialog');
+  var form = document.getElementById('reg-form');
+  var box = document.getElementById('reg-sessions');
+  var consent = document.getElementById('reg-consent');
+  var website = document.getElementById('reg-website');
+  var errorBox = document.getElementById('reg-error');
+  var submit = document.getElementById('reg-submit');
+  var sessions = [], selected = '', loading = false, busy = false, cacheUntil = 0, formOpenSent = false;
+
+  function entry(){ return window.__shifengLightEntry || { visit:function(){return '';}, query:new URLSearchParams(location.search) }; }
+  function push(event){ window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event:event, entry_source:SOURCE }); }
+  function post(path, body){
+    return fetch(API + path, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body), keepalive:true });
+  }
+  function campaign(){
+    var q = entry().query;
+    return {
+      sourceSlug: SOURCE, sourcePage: location.origin + location.pathname,
+      utmSource: q.get('utm_source') || '', utmMedium: q.get('utm_medium') || '', utmCampaign: q.get('utm_campaign') || '',
+      utmContent: q.get('utm_content') || '', utmTerm: q.get('utm_term') || '', fbclid: q.get('fbclid') || '',
+      entryVisit: entry().visit() || ''
+    };
+  }
+  function nativeLiffLink(url, ua){
+    var origin = 'https://liff.line.me/';
+    if (!IN_APP.test(ua) || url.indexOf(origin) !== 0 || url.indexOf('#') !== -1) return url;
+    var rest = url.slice(origin.length);
+    if (/Android/.test(ua)) return 'intent://app/' + rest + '#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    if (/iPhone|iPad|iPod/.test(ua)) return 'line://app/' + rest;
+    return url;
+  }
+  function makePreToken(){
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    var b = window.crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+    return h.slice(0,8) + '-' + h.slice(8,12) + '-' + h.slice(12,16) + '-' + h.slice(16,20) + '-' + h.slice(20);
+  }
+  function formatSession(value){
+    return new Intl.DateTimeFormat('zh-TW', { timeZone:'Asia/Taipei', month:'long', day:'numeric', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).format(new Date(value));
+  }
+  function fetchOnce(){
+    return fetch(API + '/api/public/teachers/shifeng').then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if (!r.ok || !Array.isArray(d.sessions)) throw new Error('load');
+        return d.sessions;
+      });
+    });
+  }
+  function load(force){
+    if (loading) return;
+    if (!force && sessions.length && cacheUntil > Date.now()) { render(false); return; }
+    loading = true; render(false);
+    fetchOnce().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 700); }).then(fetchOnce); })
+      .then(function(list){
+        sessions = list; cacheUntil = Date.now() + 60000;
+        if (!sessions.some(function(x){ return x.id === selected; })) selected = sessions[0] ? sessions[0].id : '';
+        loading = false; render(false);
+      })
+      .catch(function(){
+        loading = false; render(true);
+        push('webinar_session_load_failed');
+        post('/api/public/client-events', { event:'webinar_sessions_load_failed', teacherSlug:'shifeng', pagePath:location.pathname }).catch(function(){});
+      });
+  }
+  function render(failed){
+    box.textContent = '';
+    if (sessions.length){
+      var list = document.createElement('div'); list.className = 'reg__list';
+      sessions.forEach(function(item){
+        var label = document.createElement('label'); label.className = 'reg__opt';
+        var input = document.createElement('input'); input.type = 'radio'; input.name = 'webinar-session'; input.value = item.id; input.checked = item.id === selected;
+        input.addEventListener('change', function(){ selected = item.id; });
+        var text = document.createElement('span'), strong = document.createElement('strong');
+        strong.textContent = formatSession(item.startsAt);
+        text.appendChild(strong); label.appendChild(input); label.appendChild(text); list.appendChild(label);
+      });
+      box.appendChild(list);
+    } else {
+      var state = document.createElement('div'); state.className = 'reg__state';
+      if (loading){ state.setAttribute('role','status'); state.textContent = '正在讀取可報名場次…'; }
+      else if (failed){
+        state.setAttribute('role','alert');
+        var msg = document.createElement('div'); msg.textContent = '場次讀取暫時中斷，請重新載入；若仍無法顯示，可先加入 LINE 由團隊協助。';
+        var again = document.createElement('button'); again.type = 'button'; again.className = 'btn btn--primary'; again.textContent = '重新載入場次';
+        again.addEventListener('click', function(){ load(true); });
+        var line = document.createElement('a'); line.className = 'btn'; line.href = LINE_URL; line.rel = 'noreferrer'; line.textContent = '先加入 LINE';
+        var wrap = document.createElement('div'); wrap.appendChild(msg); wrap.appendChild(again); wrap.appendChild(line); state.appendChild(wrap);
+      } else state.textContent = '目前尚無開放中的場次，請稍後再回來查看。';
+      box.appendChild(state);
+    }
+    submit.disabled = busy || loading || !sessions.length;
+  }
+  function showError(text){ errorBox.textContent = text; errorBox.hidden = !text; }
+  function open(){
+    if (typeof dialog.showModal !== 'function'){ location.assign(entry().url ? entry().url() : LINE_URL); return; }
+    showError('');
+    if (!dialog.open) dialog.showModal();
+    push('webinar_registration_opened');
+    var visit = entry().visit();
+    if (visit && !formOpenSent){ formOpenSent = true; post('/api/public/landing-events', { event:'form_open', entryVisit:visit }).catch(function(){ formOpenSent = false; }); }
+    load(false);
+  }
+  document.getElementById('reg-close').addEventListener('click', function(){ dialog.close(); });
+  dialog.addEventListener('click', function(e){ if (e.target === dialog) dialog.close(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (busy) return;
+    if (!selected){ showError('請先選擇一個說明會場次'); return; }
+    if (!consent.checked){ showError('請先勾選同意，才能完成說明會報名'); consent.focus(); return; }
+    showError(''); busy = true; submit.disabled = true; submit.textContent = '正在開啟官方 LINE…';
+    var data = campaign(), preToken = makePreToken();
+    var liff = new URL('https://liff.line.me/' + LIFF_ID);
+    liff.searchParams.set('pre', preToken);
+    if (data.entryVisit) liff.searchParams.set('entry_visit', data.entryVisit);
+    liff.searchParams.set('mode', 'registration');
+    var body = { teacherSlug:'shifeng', sessionId:selected, flow:'fast', preToken:preToken, consent:true, website:website.value };
+    for (var k in data) body[k] = data[k];
+    post('/api/public/webinar-registrations', body).catch(function(){});
+    push('webinar_registration_submitted'); push('shifeng_sme_line_click');
+    if (data.entryVisit) post('/api/public/landing-events', { event:'line_click', entryVisit:data.entryVisit }).catch(function(){});
+    if (window.shifengPixel) window.shifengPixel.lead();
+    var target = nativeLiffLink(liff.toString(), navigator.userAgent);
+    window.__shifengLightRegister.lastTarget = target;
+    location.assign(target);
+    setTimeout(function(){ busy = false; submit.textContent = '免費報名並且加入官方LINE'; submit.disabled = false; }, 4000);
+  });
+  window.__shifengLightRegister = { open: open };
+  // 先把場次抓好，按下按鈕時視窗立刻有內容。
+  if ('requestIdleCallback' in window) requestIdleCallback(function(){ load(false); }); else setTimeout(function(){ load(false); }, 1200);
+})();
+</script>
+<script src="ui.js"></script></body></html>
