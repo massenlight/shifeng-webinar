@@ -1,3 +1,4 @@
+@font-face{font-family:'Chiron GoRound TC';font-weight:700 900;font-display:swap;src:url(fonts/round.woff2) format('woff2')}@font-face{font-family:'Noto Sans TC';font-weight:400 700;font-display:swap;src:url(fonts/sans.woff2) format('woff2')}
 :root{--ink:#12352b;--ink-2:#3c5a50;--mute:#5f776e;--green:#0b7a53;--green-d:#075c3e;--yellow:#ffd231;--mint:#e9f6ee;--line:#cfe4d8;--orange:#ff9f1c;--paper:#fff;
 --accent:var(--green);--accent-deep:var(--green-d);--accent-soft:#e3f5ea;--sky:var(--mint);--sky-2:#b9d9c8;--sun:#ff9f1c;--wrap:1140px;
 --display:'Chiron GoRound TC','PingFang TC','Microsoft JhengHei',sans-serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
