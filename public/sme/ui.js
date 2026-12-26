@@ -23,7 +23,7 @@
   /* 案例篩選與細節 */
   var ct=$('[data-cat-tab]');ct.forEach(function(t){t.addEventListener('click',function(){ct.forEach(function(x){x.setAttribute('aria-pressed',String(x===t));});$('#cases>li').forEach(function(k){k.hidden=t.dataset.catTab!=='all'&&k.dataset.cat!==t.dataset.catTab;});});});
   var dlg=document.getElementById('dlg');
-  if(dlg){var openCase=function(id){var t=document.getElementById('t-'+id);if(!t)return;var b=dlg.querySelector('.dlg__b');b.textContent='';b.appendChild(t.content.cloneNode(true));dlg.setAttribute('aria-label',b.querySelector('.c__w').textContent);if(window.__shifengLightEntry)window.__shifengLightEntry.apply();dlg.showModal();dlg.scrollTop=0;};
+  if(dlg){var openCase=function(id){var t=document.getElementById('t-'+id);if(!t)return;var b=dlg.querySelector('.dlg__b');b.textContent='';b.appendChild(t.content?t.content.cloneNode(true):t.firstElementChild.cloneNode(true));dlg.setAttribute('aria-label',b.querySelector('.c__w').textContent);if(window.__shifengLightEntry)window.__shifengLightEntry.apply();dlg.showModal();dlg.scrollTop=0;};
     $('[data-case]').forEach(function(c){c.addEventListener('click',function(){openCase(c.dataset.case);});});
     dlg.querySelector('.x').addEventListener('click',function(){dlg.close();});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
     var byHash=function(){if(location.hash.indexOf('#case-')===0&&!dlg.open)openCase(location.hash.slice(6));};byHash();window.addEventListener('hashchange',byHash);}
