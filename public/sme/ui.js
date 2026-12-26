@@ -15,9 +15,19 @@
   /* 廣告費試算 */
   var r=document.getElementById('ad');
   if(r){var out=function(){var v=+r.value,f=function(n){return n>=10000?(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬':n.toLocaleString('zh-TW')+' ';};document.getElementById('ad-m').textContent=f(v)+'元';document.getElementById('ad-y').textContent=f(v*12)+'元';document.getElementById('ad-3').textContent=f(v*36)+'元';};r.addEventListener('input',out);out();}
-  /* 猜哪一篇 */
-  var q=document.getElementById('q');
-  if(q){$('button',q).forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('on'))return;q.classList.add('on');document.getElementById('q-say').textContent=b.classList.contains('win')?'猜對了！你對客人的直覺很準。':'差一點！答案是中間那一篇，它拿下 100 萬次瀏覽。';});});}
+  /* 猜哪一篇：每次進來換下一組（記在這個瀏覽器），站內換頁或按上一頁回來不換；三篇的位置每次打散 */
+  var qs=$('[data-quiz]');
+  if(qs.length){
+    var qi=0,nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,home=location.origin+location.pathname.replace(/index\.html$/,'');
+    var stay=nav==='back_forward'||(nav!=='reload'&&document.referrer.indexOf(home)===0);
+    try{var last=parseInt(localStorage.getItem('sme-quiz'),10);if(last>=0)qi=(stay?last:last+1)%qs.length;localStorage.setItem('sme-quiz',String(qi));}catch(e){}
+    qs.forEach(function(s,i){
+      s.hidden=i!==qi;var q=s.querySelector('.q'),bs=$('button',q),win=s.querySelector('.win');
+      for(var k=bs.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=bs[k];bs[k]=bs[j];bs[j]=t;}
+      bs.forEach(function(b){q.appendChild(b);b.addEventListener('click',function(){if(q.classList.contains('on'))return;q.classList.add('on');
+        s.querySelector('.q__say').textContent=b===win?'猜對了！你對客人的直覺很準。':'差一點！答案是「'+win.querySelector('.q__t').textContent+'」，它拿下 '+win.querySelector('.q__r b').textContent+'。';});});
+    });
+  }
   /* 換行業看開頭 */
   var tb=$('[data-trade]');tb.forEach(function(t){t.addEventListener('click',function(){tb.forEach(function(x){x.setAttribute('aria-pressed',String(x===t));});$('[data-set]').forEach(function(p){p.hidden=p.dataset.set!==t.dataset.trade;});});});
   /* 案例篩選與細節 */
