@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://massenlighten-platform.massenlighten-company.workers.dev/tracking/shifeng-pixel.js?v=20261001-1" data-pageview="true"></script>
+<script>
+(function(){
+  var API = 'https://massenlighten-platform.massenlighten-company.workers.dev/api/public/landing-events';
+  var ENTRY = 'https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line';
+  var SOURCE = 'github-light-line';
+  var query = new URLSearchParams(window.location.search);
+  if (!query.get('utm_campaign')) query.set('utm_campaign', 'sme-zero-cost');
+  var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var signature = keys.map(function(key){ return key + '=' + (query.get(key) || ''); }).join('&');
+  var storageKey = 'shifeng_sme_entry_visit:' + signature;
+  var visitId = query.get('entry_visit') || '';
+  try { visitId = visitId || sessionStorage.getItem(storageKey) || ''; } catch (_) {}
+  function entryUrl(){
+    var target = new URL(ENTRY);
+    keys.forEach(function(key){ var value = query.get(key); if (value) target.searchParams.set(key, value); });
+    if (visitId) target.searchParams.set('entry_visit', visitId);
+    return target.toString();
+  }
+  function applyEntryLinks(){
+    document.querySelectorAll('a[data-register]').forEach(function(link){ link.href = entryUrl(); });
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'shifeng_sme_page_view', entry_source: SOURCE });
+  window.__shifengLightEntry = { apply: applyEntryLinks, url: entryUrl, visit: function(){ return visitId; }, query: query, keys: keys };
+  var payload = {
+    event: 'page_view', sourceSlug: SOURCE, entryVisit: visitId,
+    utmSource: query.get('utm_source') || '', utmMedium: query.get('utm_medium') || '',
+    utmCampaign: query.get('utm_campaign') || '', utmContent: query.get('utm_content') || '',
+    utmTerm: query.get('utm_term') || '', fbclid: query.get('fbclid') || '', sourcePage: window.location.pathname,
+    referrer: document.referrer || ''
+  };
+  fetch(API, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(payload), keepalive:true })
+    .then(function(response){ return response.ok ? response.json() : null; })
+    .then(function(result){
+      if (!result || !result.entryVisit) return;
+      visitId = result.entryVisit;
+      try { sessionStorage.setItem(storageKey, visitId); } catch (_) {}
+      applyEntryLinks();
+    }).catch(function(){});
+  document.addEventListener('DOMContentLoaded', applyEntryLinks, { once:true });
+})();
+</script>
+<title>虎爺筆的故事｜中小微企業零成本倍增計畫</title><meta name="description" content="一度瀕臨倒閉的文創品牌虎爺筆，把廟裡遇到的一件小事寫成脆文，33 萬次瀏覽，訂單一直進來。"><meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:title" content="虎爺筆的故事｜中小微企業零成本倍增計畫"><meta property="og:description" content="一度瀕臨倒閉的文創品牌虎爺筆，把廟裡遇到的一件小事寫成脆文，33 萬次瀏覽，訂單一直進來。"><meta property="og:url" content="https://massenlight.github.io/shifeng-webinar/sme/huye/"><meta property="og:image" content="https://massenlight.github.io/shifeng-webinar/sme/images/og-huye.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../sme.css"></head><body>
+<header class="top"><div class="top__in"><a class="brand" data-in href=".././">中小微企業<em>零成本倍增計畫</em></a><nav class="nav" aria-label="主選單"><a data-in href=".././">計畫首頁</a><a data-in href="../cases/">客戶案例</a><a data-in href="../huye/" aria-current=page>虎爺筆的故事</a></nav><a class="btn btn--primary btn--sm" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">免費報名</a></div><nav class="tabnav" aria-label="分頁"><a data-in href=".././">計畫首頁</a><a data-in href="../cases/">客戶案例</a><a data-in href="../huye/" aria-current=page>虎爺筆的故事</a></nav></header><div class="awn" aria-hidden="true"></div>
+<main><section class="hh" id="hero"><div class="w"><div><a data-in href="../cases/" class="back">← 回客戶案例</a><h1><span>差點收掉的品牌，</span><span>靠寫字把訂單</span><span>寫回來</span></h1><p>虎爺筆曾經瀕臨倒閉。學會寫脆文之後，營收翻三倍，訂單要等上好幾個月。</p><a class="btn btn--ink" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我的店也想試試<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div><img src="../images/huye-pen.webp" width="1200" height="809" alt="虎爺筆特寫：筆夾上是紅眼睛的虎爺浮雕，筆身有金色虎紋" fetchpriority="high"></div></section>
+<section class="sec"><div class="w two"><img src="../images/huye-craft.webp" width="418" height="418" alt="師傅在車床前加工筆管" loading="lazy" style="max-width:440px;justify-self:center"><div><h2>一支把虎爺帶在身上的筆</h2><p>筆夾上趴著一尊虎爺，筆身是一圈一圈的虎紋。做這支筆的是台灣品牌 KARUS 在意生活，背後的工廠做了五十年禮品和文具，也把回收的舊制服做成筆。</p><p>手藝一直都在，難的是讓人知道。品牌一度撐不下去，團隊決定來跟世豐老師學 Threads。</p></div></div>
+<div class="w"><ol class="tl"><li><b>瀕臨倒閉</b><span>東西做得好，知道的人太少</span></li><li><b>營收翻三倍</b><span>學 Threads 之後的三個月到半年，從負債走到轉正</span></li><li><b>Pinkoi 前五名占三名</b><span>「原子筆／中性筆」熱門排行，有三款是他們的筆</span></li><li><b>訂單等好幾個月</b><span>想買的人，得先排隊</span></li></ol></div></section>
+<section class="sec" style="background:var(--mint)"><div class="w"><h2><span class="ib">33 萬次瀏覽的那一篇，</span><span class="ib">寫了什麼</span></h2><p class="lead">2026 年 11 月 30 日，營運長去苗栗山邊媽祖參拜，回來寫了這段。</p><div class="read">
+<article class="thr"><span class="post__a"><i></i>虎爺筆營運長</span><p><mark>山邊媽祖給我的功課……</mark><sup>1</sup></p><p>今天特地到苗栗山邊媽祖參拜<br>在離媽祖最近的神桌旁，<br>站著一位氣質優雅、帶著珠光寶氣的阿姨</p><p>她輕聲地問著：<br><mark>「媽祖啊媽祖，我知道祢要蓋新廟，我捐十萬塊，祢有歡喜嗎？」</mark><sup>2</sup></p><p>擲筊落地，卻沒有得到聖筊</p><p>站在一旁的我，雙手合十，抬頭看著媽祖。<br>然後我：<span style="color:var(--mute)">（未完，這裡只節錄開頭）</span></p>
+<div class="thr__i"><img src="../images/huye-temple.webp" alt="在媽祖廟裡，手上拿著一支虎爺筆" loading="lazy"><img src="../images/huye-temple2.webp" alt="苗栗山邊媽祖廟口" loading="lazy"></div><p class="thr__s"><span>33 萬次瀏覽</span><span>3,639 個愛心</span><span>110 則留言</span></p></article>
+<div><ol class="why"><li><i>1</i><div><b>第一句沒有提到筆</b><span>「給我的功課」讓人想知道是什麼功課，就會往下看。</span></div></li><li><i>2</i><div><b>有人、有對話、有意外</b><span>捐十萬卻沒有聖筊，讀的人會想知道接下來怎麼了。</span></div></li><li><i>3</i><div><b>產品只出現在照片裡</b><span>手上那支虎爺筆，讓看完故事的人自己來問。</span></div></li></ol><p style="margin:26px 0 0;font-weight:700">你的店裡，一定也有這樣的一段。</p><p style="margin:16px 0 0"><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">去說明會學怎麼寫出來<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></p></div></div></div></section>
+<section class="sec say"><div class="w"><blockquote>「那個訂單真的有一直來。」</blockquote><figure class="say__s"><picture><source media="(max-width:640px)" srcset="../images/huye-chat-m.webp" width="966" height="249"><img src="../images/huye-chat.webp" width="1658" height="280" alt="群組訊息截圖：這篇昨天爆文 21 萬，營運長發的。那個訂單真的有一直來。" loading="lazy"></picture><figcaption>虎爺筆團隊在學員群組的訊息截圖。貼文發出隔天是 21 萬次瀏覽，後來到 33 萬次。</figcaption></figure></div></section>
+<section class="sec"><div class="w two"><div><h2>他們現在也常回來，<br>幫其他同學出主意</h2><p>豆花店老闆分享貼文的時候，虎爺筆團隊馬上幫忙想了好幾個可以接著寫的題目：裝潢的過程、夫妻一起創業、餐車現在開到哪裡。</p></div><img src="../images/huye-meet.webp" width="1000" height="750" alt="虎爺筆夫妻與世豐老師在脆茶會合影" loading="lazy"></div>
+<div class="w" style="margin-top:56px;text-align:center"><p style="font:700 20px/1.5 var(--display);margin-bottom:16px">Pinkoi 熱門排行，紅框三支都是他們的筆</p><img src="../images/huye-pinkoi.webp" alt="Pinkoi 原子筆／中性筆熱門排行，第 1、3、4 名是 KARUS 的筆" loading="lazy" style="border:2px solid var(--line);border-radius:20px;margin:0 auto"></div>
+<div class="w"><h2 style="margin-top:84px;font-size:clamp(25px,3vw,34px)">再看幾個跟你更像的老闆</h2><ul class="cases" id="cases"><li data-cat="0"><button type="button" class="c" data-case="tofu"><span class="c__f"><img src="../images/k-tofu.webp" width="900" height="675" alt="在地豆花店：貼文裡附的店面和餐車照片，店名已遮蔽" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>加盟失敗後，推著餐車重新開始。</span><span><strong>後來</strong><br>把這段經歷寫成一篇貼文，兩天內來店的人明顯增加。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">在地豆花店</span><span class="c__n">兩天內來客變多</span><span class="c__m">看細節</span></span></button></li><li data-cat="0"><button type="button" class="c" data-case="zhengfu"><span class="c__f"><img src="../images/k-zhengfu.webp" width="900" height="675" alt="傳統整復推拿：預約從零零星星到每天約滿" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>老師傅年過六十，打字很慢，常常一整天沒有客人。</span><span><strong>後來</strong><br>上完課隔週就有人找上門，後來天天客滿。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">傳統整復推拿<small class=tag>示意圖</small></span><span class="c__n">月營收破 30 萬</span><span class="c__m">看細節</span></span></button></li><li data-cat="2"><button type="button" class="c" data-case="flower"><span class="c__f"><img src="../images/k-flower.webp" width="900" height="675" alt="花藝老師：花藝老師傳來的訊息" loading="lazy"><span class="c__o"><span><strong>原本</strong><br>花藝帳號停了一年多沒更新。</span><span><strong>後來</strong><br>重新發文第二天，兩篇都破 3,000 次瀏覽。</span><u>看細節 →</u></span></span><span class="c__b"><span class="c__w">花藝老師</span><span class="c__n">接到外商訂單</span><span class="c__m">看細節</span></span></button></li></ul><template id="t-tofu"><div class="dlg__g"><figure class="dlg__f" style="background:#ffe48a"><img src="../images/k-tofu.webp" width="900" height="675" alt=""><figcaption>貼文裡附的店面和餐車照片，店名已遮蔽</figcaption></figure><div class="dlg__t"><p class="c__w">在地豆花店</p><h3>兩天內來客變多</h3><dl><dt>原本</dt><dd>老闆加盟豆花品牌失敗，自己拜師、試配方，2025 年推著一台餐車重新開始，後來才有自己的店面。</dd><dt>做法</dt><dd>把這段跌倒再站起來的經過，寫成一篇貼文。</dd><dt>結果</dt><dd>瀏覽 7,730 次，不算爆紅，來的卻都是附近會上門的人。</dd></dl><blockquote>「昨天寫的，好像反響滿不錯的，這兩天來店人數有明顯增加。」<cite>老闆在學員群組的分享</cite></blockquote><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-zhengfu"><div class="dlg__g"><figure class="dlg__f" style="background:#ffe48a"><img src="../images/k-zhengfu.webp" width="900" height="675" alt=""><figcaption>示意圖：預約從零零星星到每天約滿</figcaption></figure><div class="dlg__t"><p class="c__w">傳統整復推拿</p><h3>月營收破 30 萬</h3><dl><dt>原本</dt><dd>師傅年過六十，手機不太會用、打字也慢，店裡常常一整天沒有客人。</dd><dt>開始寫脆文之後</dt><dd>上完課隔週，客人就開始找上門。</dd><dt>現在</dt><dd>每天約滿，月營收突破 30 萬元。他擔心的事，變成自己會不會太累。</dd></dl><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><template id="t-flower"><div class="dlg__g"><figure class="dlg__f" style="background:#ffd6a0"><img src="../images/k-flower.webp" width="900" height="675" alt=""><figcaption>花藝老師傳來的訊息</figcaption></figure><div class="dlg__t"><p class="c__w">花藝老師</p><h3>接到外商訂單</h3><dl><dt>原本</dt><dd>花藝帳號停更一年多。</dd><dt>做法</dt><dd>照世豐老師的方式重新發文，第二天就有兩篇破 3,000 次瀏覽。</dd><dt>結果</dt><dd>後來接到知名外商公司的訂單。</dd></dl><blockquote>「覺得留言回不完……」<cite>花藝老師傳來的訊息</cite></blockquote><a class="btn btn--primary" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">我也想試試，免費報名<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div></template><dialog class="dlg" id="dlg"><button type="button" class="x" aria-label="關閉">×</button><div class="dlg__b"></div></dialog><div class="mid"><a data-in href="../cases/" class="btn btn--line">看全部客戶案例<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div><p class="disc">案例為學員與客戶分享的個別經驗，每家店條件不同，成果因人而異，不代表參加後會有相同結果。案例圖為實際照片與截圖，名稱與頭像已遮蔽；標示「示意圖」的除外。</p></div></section>
+<section class="sec end"><div class="w"><h2>你的店也有值得被看見的故事</h2><p>60 分鐘免費說明會，學怎麼把它寫成客人看得完的貼文。</p><a class="btn btn--sun" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">選一場免費說明會<svg class="btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><p class="next" data-next="下一場直播：" data-after="，免費">線上直播約 60 分鐘，免費參加</p></div></section></main>
+<footer class="foot"><div class="w"><b>中小微企業零成本倍增計畫</b><br><span>眾曜智庫股份有限公司</span><span>新北市板橋區雙十路二段79號10樓之2</span><span>統一編號 90699029</span><br><span>客服信箱 <a href="mailto:service@massenlighten.com">service@massenlighten.com</a></span><span>客服電話 <a href="tel:02-8275-2299">02-8275-2299</a></span><a href="https://www.massenlighten.com/privacy" target="_blank" rel="noopener">隱私權政策</a><br>© 2026 眾曜智庫 Mass Enlighten All Rights Reserved.</div></footer>
+<div class="mbar" id="mbar"><div><b data-next="" data-after="">免費線上說明會</b>免費直播，約 60 分鐘</div><a class="btn btn--primary btn--sm" data-register href="https://massenlighten-platform.massenlighten-company.workers.dev/r/github-light-line">選場次報名</a></div>
+<dialog class="reg" id="reg-dialog" aria-labelledby="reg-title">
+  <div class="reg__head">
+    <div>
+      <h2 class="reg__title" id="reg-title">預約免費線上說明會</h2>
+      <p class="reg__sub">直播約 60 分鐘・使用手機或電腦皆可參加</p>
+    </div>
+    <button type="button" class="reg__close" id="reg-close" aria-label="關閉報名視窗">×</button>
+  </div>
+  <form class="reg__body" id="reg-form" novalidate>
+    <p class="reg__legend">選擇直播場次</p>
+    <div id="reg-sessions"><div class="reg__state" role="status">正在讀取可報名場次…</div></div>
+    <label class="reg__hp" aria-hidden="true">網站<input type="text" id="reg-website" tabindex="-1" autocomplete="off"></label>
+    <input type="checkbox" id="reg-consent" checked hidden>
+    <p class="reg__error" id="reg-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn--primary reg__submit" id="reg-submit" disabled>免費報名並且加入官方LINE</button>
+    <p class="reg__fine">按下按鈕即表示同意以 LINE 帳號報名本次說明會，並接收聯繫與 LINE 通知。</p>
+  </form>
+</dialog>
+<script>
+/* 說明會報名視窗：選場次 → 背景預留 → 立刻開世豐官方 LINE 的報名頁（與主頁報名視窗同一套流程）。 */
+(function(){
+  var API = 'https://massenlighten-platform.massenlighten-company.workers.dev';
+  var LIFF_ID = '2011298970-dNpJY7A2';
+  var LINE_URL = 'https://line.me/R/ti/p/@531cnikn';
+  var SOURCE = 'github-light-line';
+  var IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Threads|Barcelona/;
+  var dialog = document.getElementById('reg-dialog');
+  var form = document.getElementById('reg-form');
+  var box = document.getElementById('reg-sessions');
+  var consent = document.getElementById('reg-consent');
+  var website = document.getElementById('reg-website');
+  var errorBox = document.getElementById('reg-error');
+  var submit = document.getElementById('reg-submit');
+  var sessions = [], selected = '', loading = false, busy = false, cacheUntil = 0, formOpenSent = false;
+
+  function entry(){ return window.__shifengLightEntry || { visit:function(){return '';}, query:new URLSearchParams(location.search) }; }
+  function push(event){ window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event:event, entry_source:SOURCE }); }
+  function post(path, body){
+    return fetch(API + path, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body), keepalive:true });
+  }
+  function campaign(){
+    var q = entry().query;
+    return {
+      sourceSlug: SOURCE, sourcePage: location.origin + location.pathname,
+      utmSource: q.get('utm_source') || '', utmMedium: q.get('utm_medium') || '', utmCampaign: q.get('utm_campaign') || '',
+      utmContent: q.get('utm_content') || '', utmTerm: q.get('utm_term') || '', fbclid: q.get('fbclid') || '',
+      entryVisit: entry().visit() || ''
+    };
+  }
+  function nativeLiffLink(url, ua){
+    var origin = 'https://liff.line.me/';
+    if (!IN_APP.test(ua) || url.indexOf(origin) !== 0 || url.indexOf('#') !== -1) return url;
+    var rest = url.slice(origin.length);
+    if (/Android/.test(ua)) return 'intent://app/' + rest + '#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    if (/iPhone|iPad|iPod/.test(ua)) return 'line://app/' + rest;
+    return url;
+  }
+  function makePreToken(){
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    var b = window.crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+    return h.slice(0,8) + '-' + h.slice(8,12) + '-' + h.slice(12,16) + '-' + h.slice(16,20) + '-' + h.slice(20);
+  }
+  function formatSession(value){
+    return new Intl.DateTimeFormat('zh-TW', { timeZone:'Asia/Taipei', month:'long', day:'numeric', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).format(new Date(value));
+  }
+  function fetchOnce(){
+    return fetch(API + '/api/public/teachers/shifeng').then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if (!r.ok || !Array.isArray(d.sessions)) throw new Error('load');
+        return d.sessions;
+      });
+    });
+  }
+  function load(force){
+    if (loading) return;
+    if (!force && sessions.length && cacheUntil > Date.now()) { render(false); return; }
+    loading = true; render(false);
+    fetchOnce().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 700); }).then(fetchOnce); })
+      .then(function(list){
+        sessions = list; cacheUntil = Date.now() + 60000;
+        if (!sessions.some(function(x){ return x.id === selected; })) selected = sessions[0] ? sessions[0].id : '';
+        loading = false; render(false);
+      })
+      .catch(function(){
+        loading = false; render(true);
+        push('webinar_session_load_failed');
+        post('/api/public/client-events', { event:'webinar_sessions_load_failed', teacherSlug:'shifeng', pagePath:location.pathname }).catch(function(){});
+      });
+  }
+  function render(failed){
+    box.textContent = '';
+    if (sessions.length){
+      var list = document.createElement('div'); list.className = 'reg__list';
+      sessions.forEach(function(item){
+        var label = document.createElement('label'); label.className = 'reg__opt';
+        var input = document.createElement('input'); input.type = 'radio'; input.name = 'webinar-session'; input.value = item.id; input.checked = item.id === selected;
+        input.addEventListener('change', function(){ selected = item.id; });
+        var text = document.createElement('span'), strong = document.createElement('strong');
+        strong.textContent = formatSession(item.startsAt);
+        text.appendChild(strong); label.appendChild(input); label.appendChild(text); list.appendChild(label);
+      });
+      box.appendChild(list);
+    } else {
+      var state = document.createElement('div'); state.className = 'reg__state';
+      if (loading){ state.setAttribute('role','status'); state.textContent = '正在讀取可報名場次…'; }
+      else if (failed){
+        state.setAttribute('role','alert');
+        var msg = document.createElement('div'); msg.textContent = '場次讀取暫時中斷，請重新載入；若仍無法顯示，可先加入 LINE 由團隊協助。';
+        var again = document.createElement('button'); again.type = 'button'; again.className = 'btn btn--primary'; again.textContent = '重新載入場次';
+        again.addEventListener('click', function(){ load(true); });
+        var line = document.createElement('a'); line.className = 'btn'; line.href = LINE_URL; line.rel = 'noreferrer'; line.textContent = '先加入 LINE';
+        var wrap = document.createElement('div'); wrap.appendChild(msg); wrap.appendChild(again); wrap.appendChild(line); state.appendChild(wrap);
+      } else state.textContent = '目前尚無開放中的場次，請稍後再回來查看。';
+      box.appendChild(state);
+    }
+    submit.disabled = busy || loading || !sessions.length;
+  }
+  function showError(text){ errorBox.textContent = text; errorBox.hidden = !text; }
+  function open(){
+    if (typeof dialog.showModal !== 'function'){ location.assign(entry().url ? entry().url() : LINE_URL); return; }
+    showError('');
+    if (!dialog.open) dialog.showModal();
+    push('webinar_registration_opened');
+    var visit = entry().visit();
+    if (visit && !formOpenSent){ formOpenSent = true; post('/api/public/landing-events', { event:'form_open', entryVisit:visit }).catch(function(){ formOpenSent = false; }); }
+    load(false);
+  }
+  document.getElementById('reg-close').addEventListener('click', function(){ dialog.close(); });
+  dialog.addEventListener('click', function(e){ if (e.target === dialog) dialog.close(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (busy) return;
+    if (!selected){ showError('請先選擇一個說明會場次'); return; }
+    if (!consent.checked){ showError('請先勾選同意，才能完成說明會報名'); consent.focus(); return; }
+    showError(''); busy = true; submit.disabled = true; submit.textContent = '正在開啟官方 LINE…';
+    var data = campaign(), preToken = makePreToken();
+    var liff = new URL('https://liff.line.me/' + LIFF_ID);
+    liff.searchParams.set('pre', preToken);
+    if (data.entryVisit) liff.searchParams.set('entry_visit', data.entryVisit);
+    liff.searchParams.set('mode', 'registration');
+    var body = { teacherSlug:'shifeng', sessionId:selected, flow:'fast', preToken:preToken, consent:true, website:website.value };
+    for (var k in data) body[k] = data[k];
+    post('/api/public/webinar-registrations', body).catch(function(){});
+    push('webinar_registration_submitted'); push('shifeng_sme_line_click');
+    if (data.entryVisit) post('/api/public/landing-events', { event:'line_click', entryVisit:data.entryVisit }).catch(function(){});
+    if (window.shifengPixel) window.shifengPixel.lead();
+    var target = nativeLiffLink(liff.toString(), navigator.userAgent);
+    window.__shifengLightRegister.lastTarget = target;
+    location.assign(target);
+    setTimeout(function(){ busy = false; submit.textContent = '免費報名並且加入官方LINE'; submit.disabled = false; }, 4000);
+  });
+  window.__shifengLightRegister = { open: open };
+  // 先把場次抓好，按下按鈕時視窗立刻有內容。
+  if ('requestIdleCallback' in window) requestIdleCallback(function(){ load(false); }); else setTimeout(function(){ load(false); }, 1200);
+})();
+</script>
+<script src="../ui.js"></script></body></html>
