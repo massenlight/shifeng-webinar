@@ -1,17 +1,17 @@
 (function(){
   var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-  var reg=function(id){var r=window.__shifengLightRegister;if(!r)return false;r.open();if(id){var n=0,t=setInterval(function(){var i=document.querySelector('.reg__opt input[value="'+id+'"]');if(i){i.click();clearInterval(t);}else if(++n>30)clearInterval(t);},100);}return true;};
+  var reg=function(id){var r=window.__shifengLightRegister;if(!r)return false;r.open(id);return true;};
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-register]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var d=a.closest('dialog');if(d&&d.id!=='reg-dialog')d.close();if(reg())e.preventDefault();});
   /* 站內換頁時把廣告參數與訪客代碼一起帶過去 */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-in]'),x=window.__shifengLightEntry;if(!a||!x)return;var u=new URL(a.getAttribute('href'),location.href);x.keys.forEach(function(k){var v=x.query.get(k);if(v)u.searchParams.set(k,v);});if(x.visit())u.searchParams.set('entry_visit',x.visit());a.href=u.toString();},true);
   /* 場次 */
   var fmt=function(v){return new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(v)).replace('（','（').replace('(','（').replace(')','）');};
   var box=document.getElementById('ses');
-  fetch('https://massenlighten-platform.massenlighten-company.workers.dev/api/public/teachers/shifeng').then(function(r){return r.json();}).then(function(d){
-    var s=(d.sessions||[]).filter(function(x){return new Date(x.startsAt)>Date.now()-6e5;});if(!s.length)throw 0;
+  var got=window.__shifengLightRegister;if(got&&got.onSessions)got.onSessions(function(list){
+    var s=(list||[]).filter(function(x){return new Date(x.startsAt)>Date.now()-6e5;});if(!s.length){if(box)box.hidden=true;return;}
     $('[data-next]').forEach(function(n){n.textContent=(n.dataset.next||'')+fmt(s[0].startsAt)+(n.dataset.after||'');});
-    if(box){box.textContent='';s.slice(0,4).forEach(function(x){var b=document.createElement('button'),m=document.createElement('small');b.type='button';b.textContent=fmt(x.startsAt);m.textContent='選這場';b.appendChild(m);b.addEventListener('click',function(){reg(x.id);});box.appendChild(b);});}
-  }).catch(function(){if(box)box.hidden=true;});
+    if(box){box.hidden=false;box.textContent='';s.slice(0,4).forEach(function(x){var b=document.createElement('button'),m=document.createElement('small');b.type='button';b.textContent=fmt(x.startsAt);m.textContent='選這場';b.appendChild(m);b.addEventListener('click',function(){reg(x.id);});box.appendChild(b);});}
+  });
   /* 廣告費試算 */
   var r=document.getElementById('ad');
   if(r){var out=function(){var v=+r.value,f=function(n){return n>=10000?(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬':n.toLocaleString('zh-TW')+' ';};document.getElementById('ad-m').textContent=f(v)+'元';document.getElementById('ad-y').textContent=f(v*12)+'元';document.getElementById('ad-3').textContent=f(v*36)+'元';};r.addEventListener('input',out);out();}

@@ -135,7 +135,7 @@ li[hidden]{display:none}.c:hover,.c:focus-visible{border-color:var(--green)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* 說明會報名視窗（選場次） */
 .reg{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-height:94dvh;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(21,26,33,.28);overflow:hidden}
-.reg::backdrop{background:rgba(21,26,33,.55);backdrop-filter:blur(3px)}
+.reg::backdrop{background:rgba(21,26,33,.55);}
 .reg[open]{display:flex;flex-direction:column}
 .reg__head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 16px;border-bottom:1px solid var(--line);background:var(--sky)}
 .reg__eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
@@ -161,3 +161,9 @@ li[hidden]{display:none}.c:hover,.c:focus-visible{border-color:var(--green)}
 .reg__submit:disabled{opacity:.5;cursor:not-allowed}
 .reg__fine{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.6;color:var(--mute)}
 @media (max-width:480px){.reg__head{padding:16px 16px 14px}.reg__body{padding:16px}.reg__title{font-size:18px}}
+a,button,label,input{touch-action:manipulation}
+.reg{contain:layout paint}.reg__body{overscroll-behavior:contain}
+.reg__opt:active{border-color:var(--accent);background:var(--accent-soft)}.ses button:active{border-color:var(--green);transform:translateY(1px)}
+.reg__submit:active:not(:disabled){background:var(--green-d)}
+.reg__after{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--accent-soft);font-size:15px;line-height:1.65;color:var(--ink)}
+.reg__after b{display:block;font-size:16px}.reg__after a{display:inline-block;padding:10px 0 2px;color:var(--accent-deep);font-weight:700;text-underline-offset:3px}
